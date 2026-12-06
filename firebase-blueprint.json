@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserCreditWallet": {
+      "title": "UserCreditWallet",
+      "description": "Authenticated user monthly 1B credit allowance wallet and real-time sync state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email."
+        },
+        "planName": {
+          "type": "string",
+          "enum": ["PRO_1B_MONTHLY"],
+          "description": "Subscription tier enforcing 1,000,000,000 credits per month."
+        },
+        "monthlyQuota": {
+          "type": "integer",
+          "description": "Monthly credit quota fixed at 1000000000."
+        },
+        "creditsRemaining": {
+          "type": "integer",
+          "description": "Remaining credits in the active billing cycle."
+        },
+        "creditsUsed": {
+          "type": "integer",
+          "description": "Total credits consumed in the active billing cycle."
+        },
+        "billingCycleKey": {
+          "type": "string",
+          "description": "Active YYYY-MM billing cycle key."
+        },
+        "syncStatus": {
+          "type": "string",
+          "enum": ["SYNCED", "SYNCING", "RECONCILING"],
+          "description": "Real-time API sync state."
+        },
+        "sessionVerified": {
+          "type": "boolean",
+          "description": "Whether the current authenticated session is verified."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of wallet creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "planName",
+        "monthlyQuota",
+        "creditsRemaining",
+        "creditsUsed",
+        "billingCycleKey",
+        "syncStatus",
+        "sessionVerified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Immutable ledger record for real-time credit tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "actionType": {
+          "type": "string",
+          "enum": [
+            "CHARACTER_GEN",
+            "SCENE_IMAGE",
+            "STORYBOARD_DRAFT",
+            "VOICEOVER_SCRIPT",
+            "MONTHLY_RESET",
+            "API_SYNC_CHECK"
+          ],
+          "description": "Action category for credit movement."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short summary of the studio action or sync event."
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Model or service identifier."
+        },
+        "creditsDelta": {
+          "type": "integer",
+          "description": "Signed credit delta (negative for spend, positive for monthly reset)."
+        },
+        "balanceAfter": {
+          "type": "integer",
+          "description": "Wallet balance immediately after this transaction."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["COMMITTED", "FAILED"],
+          "description": "Ledger commit status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "actionType",
+        "title",
+        "modelUsed",
+        "creditsDelta",
+        "balanceAfter",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DraftProject": {
+      "title": "DraftProject",
+      "description": "AI-generated AutoDraft studio asset, character sheet, storyboard, or scene.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "studioMode": {
+          "type": "string",
+          "enum": ["CHARACTER", "SCENE", "STORYBOARD", "VOICEOVER"],
+          "description": "Studio generation mode."
+        },
+        "artStyle": {
+          "type": "string",
+          "description": "Selected visual or narrative style."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User prompt."
+        },
+        "outputText": {
+          "type": "string",
+          "description": "Generated text, storyboard, character bio, or voiceover script."
+        },
+        "imageBase64Preview": {
+          "type": "string",
+          "description": "Optional compressed JPEG thumbnail encoded as Base64."
+        },
+        "creditsCost": {
+          "type": "integer",
+          "description": "Credits deducted for this project."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "studioMode",
+        "artStyle",
+        "prompt",
+        "creditsCost",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserCreditWallet"
+      },
+      "description": "User monthly 1B credit wallet document."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": {
+        "$ref": "#/entities/CreditTransaction"
+      },
+      "description": "User real-time credit transaction ledger."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/DraftProject"
+      },
+      "description": "User AutoDraft AI studio projects."
+    }
+  }
+}

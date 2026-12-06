@@ -1,0 +1,6 @@
+{
+  "name": "AutoDraft",
+  "description": "AI creative studio with 1 billion monthly credits, real-time cloud sync, and secure Google authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
