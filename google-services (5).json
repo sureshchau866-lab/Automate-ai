@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "886271401170",
+    "project_id": "automate-ai-cc910",
+    "storage_bucket": "automate-ai-cc910.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:886271401170:android:0190b81bd5f920be3e210b",
+        "android_client_info": {
+          "package_name": "com.aistudio.autodraft.xmkrpv"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "886271401170-ucfek56ju32un5c3e93ng0safn2kl7hs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC35J4-GSeZFuSZfYQVC26hHIwF6pHCJWk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "886271401170-ucfek56ju32un5c3e93ng0safn2kl7hs.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
